@@ -1,61 +1,46 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+## 🛠 CRUD Operations on Images in  Laravel
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+This project allows full **CRUD functionality for image files**:
 
-## About Laravel
+| Action | Description |
+|--------|-------------|
+| ➕ Create | Upload new images through a form |
+| 👁 Read | Display uploaded images using public URLs |
+| ✏️ Update | Replace existing images with new ones |
+| ❌ Delete | Remove images from both storage and database |
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+All files are stored in **`storage/app/public`**, and only their **paths are saved in the database**.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## 🚦 User Routes (Resource Controller)
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+The application uses Laravel’s **resourceful routing** for user management.  
+Below are the available routes handled by `UserController`:
 
-## Learning Laravel
+| Method     | URI              | Name           | Action                     | Description                      |
+|-----------|------------------|----------------|----------------------------|----------------------------------|
+| GET /     | `/user`          | `user.index`   | `UserController@index`     | Display a listing of users       |
+| GET /     | `/user/create`   | `user.create`  | `UserController@create`    | Show form to create a new user   |
+| POST      | `/user`          | `user.store`   | `UserController@store`     | Store a newly created user       |
+| GET /     | `/user/{user}`   | `user.show`    | `UserController@show`      | Display a specific user          |
+| GET /     | `/user/{user}/edit` | `user.edit` | `UserController@edit`      | Show form to edit an existing user |
+| PUT/PATCH | `/user/{user}`   | `user.update`  | `UserController@update`    | Update an existing user          |
+| DELETE    | `/user/{user}`   | `user.destroy` | `UserController@destroy`   | Remove an existing user          |
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+---
 
-You may also try the [Laravel Bootcamp](https://bootcamp.laravel.com), where you will be guided through building a modern Laravel application from scratch.
+### 📌 Route Definition
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+These routes are automatically registered using:
 
-## Laravel Sponsors
+```php
+Route::resource('user', UserController::class);
+```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 📸 Uploaded Images Preview
 
-### Premium Partners
+<div style="display: flex; flex-wrap: wrap; gap: 10px;">
+  <img src="photos\homr.png" alt="Image 1"  style="border-radius: 8px;">
+  <img src="photos\image.png" alt="Image 2"  style="border-radius: 8px;">
+</div>
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
 
-## Contributing
-
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
-
-## Code of Conduct
-
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
-
-## Security Vulnerabilities
-
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
-
-## License
-
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
